@@ -281,4 +281,14 @@ with gr.Blocks(theme=gr.themes.Soft()) as demo:
         outputs=[report_output, table_output, chart_output]
     )
 
-demo.launch()
+demo.launch(
+    server_name="0.0.0.0",
+    server_port=int(os.environ.get("PORT", 10000)),
+    debug=False
+)
+import os
+import re
+import pandas as pd
+import gradio as gr
+import plotly.express as px
+import os
